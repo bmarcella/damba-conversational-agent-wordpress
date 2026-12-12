@@ -11,11 +11,11 @@ defined( 'ABSPATH' ) || exit;
 class Damba_CA_Api_Client {
 
 	public static function base_url() {
-		return defined( 'DAMBA_API_URL' ) ? (string) DAMBA_API_URL : 'https://dambaapp-production.up.railway.app';
+		return defined( 'DAMBA_API_URL' ) ? (string) DAMBA_API_URL : 'https://api.damba.io';
 	}
 
 	public static function app_url() {
-		return defined( 'DAMBA_APP_URL' ) ? (string) DAMBA_APP_URL : 'https://app.damba.io';
+		return defined( 'DAMBA_APP_URL' ) ? (string) DAMBA_APP_URL : 'https://damba.io';
 	}
 
 	/**
