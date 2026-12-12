@@ -1,0 +1,54 @@
+name: Build plugin zip
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  SLUG: damba-conversational-agent
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.1', extensions: sodium }
+      - run: composer install --no-interaction --prefer-dist
+      - run: composer test
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the version from the plugin header
+        id: v
+        run: |
+          VERSION=$(sed -nE 's/^ \* Version:[[:space:]]+([0-9][^[:space:]]*).*/\1/p' "$SLUG.php" | head -1)
+          [ -n "$VERSION" ] || { echo "Version header not found"; exit 1; }
+          if [ "${GITHUB_REF_TYPE}" = "tag" ] && [ "${GITHUB_REF_NAME}" != "v$VERSION" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match the plugin header version v$VERSION"; exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+      - name: Stage the install tree (dev files left out, .mo compiled)
+        run: |
+          mkdir -p "build/$SLUG"
+          rsync -a --exclude='.git' --exclude='.github' --exclude='tests' --exclude='vendor' \
+            --exclude='phpunit.xml' --exclude='composer.json' --exclude='composer.lock' \
+            --exclude='.phpunit.result.cache' --exclude='build' ./ "build/$SLUG/"
+          for po in "build/$SLUG"/languages/*.po; do msgfmt -o "${po%.po}.mo" "$po"; done
+      - name: Zip
+        run: cd build && zip -rq "../$SLUG-${{ steps.v.outputs.version }}.zip" "$SLUG"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.SLUG }}-${{ steps.v.outputs.version }}
+          path: ${{ env.SLUG }}-${{ steps.v.outputs.version }}.zip
+      - name: Attach to the GitHub release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ env.SLUG }}-${{ steps.v.outputs.version }}.zip
