@@ -266,9 +266,9 @@
 							window.alert( e.message );
 						} );
 					} );
-					var btn = h( 'button', { type: 'button', 'class': 'button button-small', disabled: ! canWrite, text: d.excluded ? S.doc_restore : S.doc_retire, on: { click: function () {
+					var btn = d.excluded ? h( 'span', {} ) : h( 'button', { type: 'button', 'class': 'button button-small', disabled: ! canWrite, text: S.doc_retire, on: { click: function () {
 						btn.disabled = true;
-						api( d.excluded ? 'docs_restore' : 'docs_retire', { name: d.name } ).then( function ( r ) {
+						api( 'docs_retire', { name: d.name } ).then( function ( r ) {
 							draw( list( r && r.documents ? r.documents : r, [ 'documents' ] ) );
 						} ).catch( function ( e ) {
 							window.alert( e.message );

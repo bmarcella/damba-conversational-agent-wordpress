@@ -182,7 +182,6 @@ class Damba_CA_Admin_Page {
 			'doc_attached'  => __( 'Read by the agent', 'damba-conversational-agent' ),
 			'doc_facts'     => __( 'facts', 'damba-conversational-agent' ),
 			'doc_retire'    => __( 'Retire', 'damba-conversational-agent' ),
-			'doc_restore'   => __( 'Restore', 'damba-conversational-agent' ),
 			'doc_retired'   => __( 'Retired', 'damba-conversational-agent' ),
 			'tool_enabled'  => __( 'Available to the agent', 'damba-conversational-agent' ),
 			'tool_desc'     => __( 'What this action does, in a sentence', 'damba-conversational-agent' ),

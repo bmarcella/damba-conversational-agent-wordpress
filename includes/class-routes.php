@@ -21,7 +21,6 @@ class Damba_CA_Routes {
 			'docs_list'        => array( 'GET', '/dossiers/mine/{p}/valet/documents' ),
 			'docs_attach'      => array( 'POST', '/dossiers/mine/{p}/valet/documents/attach' ),
 			'docs_retire'      => array( 'POST', '/dossiers/mine/{p}/valet/documents/retire' ),
-			'docs_restore'     => array( 'POST', '/dossiers/mine/{p}/valet/documents/restore' ),
 			'tools_list'       => array( 'GET', '/dossiers/mine/{p}/tools' ),
 			'tools_set'        => array( 'POST', '/dossiers/mine/{p}/tools' ),
 			'visitors_list'    => array( 'GET', '/dossiers/mine/{p}/visitors' ),
@@ -73,7 +72,6 @@ class Damba_CA_Routes {
 				$body = array( 'name' => $name, 'attached' => (bool) filter_var( $params['attached'], FILTER_VALIDATE_BOOLEAN ) );
 				break;
 			case 'docs_retire':
-			case 'docs_restore':
 				$name = self::name( $params['name'] ?? null );
 				if ( null === $name ) {
 					return null;
