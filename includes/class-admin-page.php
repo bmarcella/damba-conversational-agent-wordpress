@@ -43,19 +43,22 @@ class Damba_CA_Admin_Page {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'You are not allowed to do this.', 'damba-conversational-agent' ), '', array( 'response' => 403 ) );
 		}
-		echo '<div class="wrap damba-ca"><h1>' . esc_html__( 'Damba AI', 'damba-conversational-agent' ) . '</h1>';
+		$conn = Damba_CA_Token_Store::connection();
+		echo '<div class="wrap damba-ca"><div class="damba-ca-head"><h1>' . esc_html__( 'Damba AI', 'damba-conversational-agent' ) . '</h1>';
+		if ( $conn ) {
+			self::connection_card( $conn );
+		}
+		echo '</div><hr class="wp-header-end" />';
 		$code = isset( $_GET['damba_notice'] ) ? sanitize_key( wp_unslash( $_GET['damba_notice'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification -- display only.
 		$all  = self::notices();
 		if ( isset( $all[ $code ] ) ) {
 			printf( '<div class="notice notice-%s is-dismissible"><p>%s</p></div>', esc_attr( $all[ $code ][0] ), esc_html( $all[ $code ][1] ) );
 		}
-		$conn = Damba_CA_Token_Store::connection();
 		if ( $conn && get_option( 'damba_ca_domains_full' ) ) {
 			printf( '<div class="notice notice-warning"><p>%s</p></div>', esc_html__( 'The list of allowed domains in Damba is full (30): this site could not be added. Remove one in Damba (Configuration, Embed).', 'damba-conversational-agent' ) );
 		}
 		if ( $conn ) {
-			self::connection_card( $conn );
-			echo '<div id="damba-ca-app"><p>' . esc_html__( 'Loading...', 'damba-conversational-agent' ) . '</p></div>';
+			echo '<div id="damba-ca-app"><p class="damba-ca-loading"><span class="spinner is-active"></span>' . esc_html__( 'Loading...', 'damba-conversational-agent' ) . '</p></div>';
 		} else {
 			self::connect_screen();
 		}
@@ -63,30 +66,44 @@ class Damba_CA_Admin_Page {
 	}
 
 	private static function connect_screen() {
+		echo '<div class="damba-ca-welcome">';
+		echo '<h2>' . esc_html__( 'Connect this site to Damba', 'damba-conversational-agent' ) . '</h2>';
 		echo '<p>' . esc_html__( 'Connect this site to your Damba account, pick a public dossier, tune your Damba AI agent here and show its chat on your site.', 'damba-conversational-agent' ) . '</p>';
+		echo '<ol class="damba-ca-steps">';
+		$steps = array(
+			__( 'Sign in to Damba and choose the public dossier to use.', 'damba-conversational-agent' ),
+			__( 'Allow this site. You come back here automatically.', 'damba-conversational-agent' ),
+			__( 'Tune your agent in the tabs, then show its chat on your pages.', 'damba-conversational-agent' ),
+		);
+		foreach ( $steps as $step ) {
+			echo '<li>' . esc_html( $step ) . '</li>';
+		}
+		echo '</ol>';
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		echo '<input type="hidden" name="action" value="damba_ca_connect" />';
 		wp_nonce_field( 'damba_ca_connect' );
-		submit_button( __( 'Connect to Damba', 'damba-conversational-agent' ), 'primary', 'submit', false );
+		submit_button( __( 'Connect to Damba', 'damba-conversational-agent' ), 'primary large', 'submit', false );
 		echo '</form>';
-		echo '<h2>' . esc_html__( 'Connect with a token', 'damba-conversational-agent' ) . '</h2>';
+		echo '<details class="damba-ca-token"><summary>' . esc_html__( 'Connect with a token', 'damba-conversational-agent' ) . '</summary>';
 		echo '<p class="description">' . esc_html__( 'If the button does not work (for example on a private network), create a WordPress token in Damba (Configuration, Embed) and paste it here.', 'damba-conversational-agent' ) . '</p>';
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		echo '<input type="hidden" name="action" value="damba_ca_manual" />';
 		wp_nonce_field( 'damba_ca_manual' );
-		echo '<input type="password" name="damba_token" class="regular-text" autocomplete="off" spellcheck="false" placeholder="dmb_wp_..." /> ';
+		echo '<input type="password" name="damba_token" class="regular-text" autocomplete="off" spellcheck="false" placeholder="dmb_wp_..." aria-label="' . esc_attr__( 'Connect with a token', 'damba-conversational-agent' ) . '" /> ';
 		submit_button( __( 'Verify and connect', 'damba-conversational-agent' ), 'secondary', 'submit', false );
-		echo '</form>';
+		echo '</form></details></div>';
 	}
 
+	/** Header part of a connected page: state pills (dossier ones filled by admin.js) and Disconnect. */
 	private static function connection_card( array $conn ) {
 		$exp = ! empty( $conn['expires_at'] ) ? mysql2date( get_option( 'date_format' ), (string) $conn['expires_at'], true ) : '';
-		echo '<div class="damba-ca-conn"><span><strong>' . esc_html__( 'Connected', 'damba-conversational-agent' ) . '</strong>';
+		echo '<div class="damba-ca-conn"><span class="damba-ca-pill is-on"><span class="dashicons dashicons-yes-alt" aria-hidden="true"></span>' . esc_html__( 'Connected', 'damba-conversational-agent' ) . '</span>';
+		echo '<span id="damba-ca-status" class="damba-ca-status" aria-live="polite"></span>';
 		if ( $exp ) {
 			/* translators: %s: expiry date. */
-			echo ' &middot; ' . esc_html( sprintf( __( 'token valid until %s', 'damba-conversational-agent' ), $exp ) );
+			echo '<span class="damba-ca-meta">' . esc_html( sprintf( __( 'token valid until %s', 'damba-conversational-agent' ), $exp ) ) . '</span>';
 		}
-		echo '</span><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		echo '<input type="hidden" name="action" value="damba_ca_disconnect" />';
 		wp_nonce_field( 'damba_ca_disconnect' );
 		submit_button( __( 'Disconnect', 'damba-conversational-agent' ), 'secondary small', 'submit', false );
@@ -218,6 +235,18 @@ class Damba_CA_Admin_Page {
 			'd_help'        => __( 'To place the chat inside a page, use the shortcode [damba_agent] or the Damba AI chat block.', 'damba-conversational-agent' ),
 			'd_unpublished' => __( 'The chat is only shown once the dossier is published.', 'damba-conversational-agent' ),
 			'u_days'        => __( 'Days shown', 'damba-conversational-agent' ),
+			'sec_page'      => __( 'Public page', 'damba-conversational-agent' ),
+			'sec_links'     => __( 'Links', 'damba-conversational-agent' ),
+			'sec_agent'     => __( 'Agent behavior', 'damba-conversational-agent' ),
+			'sec_limits'    => __( 'Limits', 'damba-conversational-agent' ),
+			'view_page'     => __( 'View the public page', 'damba-conversational-agent' ),
+			'open_damba'    => __( 'Open Damba', 'damba-conversational-agent' ),
+			'new_tab'       => __( '(opens in a new tab)', 'damba-conversational-agent' ),
+			'empty_docs'    => __( 'No document yet. Add documents to this dossier in Damba.', 'damba-conversational-agent' ),
+			'empty_actions' => __( 'No action yet. Create a flow in Damba to offer it here.', 'damba-conversational-agent' ),
+			'empty_visitors' => __( 'No visitor yet. Conversations appear here once the chat is on your site.', 'damba-conversational-agent' ),
+			'empty_unanswered' => __( 'No unanswered question. Questions the agent could not answer appear here.', 'damba-conversational-agent' ),
+			'empty_usage'   => __( 'No usage over this period.', 'damba-conversational-agent' ),
 		);
 		return $t;
 	}

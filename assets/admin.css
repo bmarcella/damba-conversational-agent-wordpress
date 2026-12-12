@@ -1,16 +1,94 @@
-.damba-ca-conn { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: #fff; border: 1px solid #c3c4c7; border-left: 4px solid #007a55; padding: 8px 12px; margin: 12px 0; }
-.damba-ca-conn form { margin: 0; }
-.damba-ca-panel { background: #fff; border: 1px solid #c3c4c7; border-top: 0; padding: 12px 20px 20px; }
-.damba-ca-form p { margin: 0 0 14px; }
-.damba-ca-form .damba-ca-check { margin-bottom: 8px; }
-.damba-ca-form input.regular-text, .damba-ca-form select, .damba-ca-form textarea { max-width: 640px; width: 100%; }
-.damba-ca-msg.is-ok { color: #007a55; }
-.damba-ca-msg.is-bad { color: #b32d2e; }
-.damba-ca-card { border: 1px solid #dcdcde; padding: 8px 12px; margin: 0 0 10px; max-width: 760px; }
-.damba-ca-card p { margin: 6px 0; }
-.damba-ca-pager { display: flex; align-items: center; gap: 8px; }
-.damba-ca-thread { margin-top: 16px; max-width: 720px; }
-.damba-ca-thread p { padding: 6px 10px; border-radius: 4px; background: #f6f7f7; }
-.damba-ca-damba { background: #eef7f3 !important; }
-.damba-ca-pages { max-height: 220px; overflow: auto; border: 1px solid #dcdcde; padding: 8px; max-width: 640px; margin-bottom: 12px; }
+/* Damba admin screen. Neutral WordPress look: the accent is kept for state (pill, switch on); grays are the
+   WordPress admin palette, named once here so an admin color scheme or a dark admin plugin can override them. */
+.damba-ca {
+	--damba-ca-accent: #007a55;
+	--damba-ca-accent-soft: #e6f2ee;
+	--damba-ca-surface: #fff;
+	--damba-ca-border: #c3c4c7;
+	--damba-ca-border-soft: #dcdcde;
+	--damba-ca-muted: #646970;
+	--damba-ca-control: #8c8f94;
+	--damba-ca-error: #b32d2e;
+	--damba-ca-focus: var(--wp-admin-theme-color, #2271b1);
+}
+
+/* Header: title, state pills, Disconnect on the right. */
+.damba-ca-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 8px 0 16px; }
+.damba-ca .damba-ca-head h1 { margin: 0; padding: 0; }
+.damba-ca-conn, .damba-ca-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.damba-ca-conn { flex: 1 1 auto; }
+.damba-ca-conn form { margin: 0 0 0 auto; }
+.damba-ca-meta { color: var(--damba-ca-muted); font-size: 12px; }
+.damba-ca-pill { display: inline-flex; align-items: center; gap: 4px; max-width: 320px; padding: 2px 10px; border: 1px solid var(--damba-ca-border); border-radius: 999px; background: var(--damba-ca-surface); color: var(--damba-ca-muted); font-size: 12px; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.damba-ca-pill.is-on { border-color: currentColor; color: var(--damba-ca-accent); }
+.damba-ca-pill .dashicons { width: 16px; height: 16px; font-size: 16px; }
+
+/* First visit. */
+.damba-ca-welcome { max-width: 640px; margin-top: 8px; padding: 24px 32px; border: 1px solid var(--damba-ca-border); background: var(--damba-ca-surface); }
+.damba-ca-welcome h2 { margin: 0 0 8px; }
+.damba-ca-welcome > p { font-size: 14px; }
+.damba-ca-steps { margin: 16px 0 24px 20px; }
+.damba-ca-steps li { margin-bottom: 8px; }
+.damba-ca-token { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--damba-ca-border-soft); }
+.damba-ca-token summary { cursor: pointer; color: var(--damba-ca-focus); }
+.damba-ca-token summary:focus { outline: 2px solid var(--damba-ca-focus); outline-offset: 2px; }
+
+/* Tabs and panel. */
+.damba-ca-panel { padding: 8px 24px 24px; border: 1px solid var(--damba-ca-border); border-top: 0; background: var(--damba-ca-surface); }
+.damba-ca-loading { display: flex; align-items: center; gap: 8px; color: var(--damba-ca-muted); }
+.damba-ca .damba-ca-loading .spinner { float: none; margin: 0; }
+
+/* Forms. */
+.damba-ca-form p { margin: 0 0 16px; }
+.damba-ca-form p:not(.damba-ca-check) > label { display: inline-block; margin-bottom: 4px; font-weight: 600; }
+.damba-ca-form input.regular-text, .damba-ca-form select, .damba-ca-form textarea { width: 100%; max-width: 640px; }
+.damba-ca-section { margin: 32px 0 16px; padding-top: 16px; border-top: 1px solid var(--damba-ca-border-soft); font-size: 14px; }
+.damba-ca-form > .damba-ca-section:first-child { margin-top: 16px; padding-top: 0; border-top: 0; }
+.damba-ca-check { display: flex; align-items: center; gap: 8px; }
+.damba-ca-form .damba-ca-check { margin-bottom: 12px; }
+.damba-ca-check label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.damba-ca-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0; }
+
+/* On/off switch: a real checkbox (role="switch"), restyled. */
+.damba-ca input.damba-ca-toggle { -webkit-appearance: none; appearance: none; position: relative; flex: none; width: 36px; height: 20px; margin: 0; border: 1px solid var(--damba-ca-control); border-radius: 10px; background: var(--damba-ca-surface); box-shadow: none; cursor: pointer; vertical-align: middle; transition: background-color 0.15s, border-color 0.15s; }
+.damba-ca input.damba-ca-toggle::before, .damba-ca input.damba-ca-toggle:checked::before { content: ""; position: absolute; top: 3px; left: 3px; float: none; width: 12px; height: 12px; margin: 0; border-radius: 50%; background: var(--damba-ca-control); transition: transform 0.15s; }
+.damba-ca input.damba-ca-toggle:checked { border-color: var(--damba-ca-accent); background: var(--damba-ca-accent); }
+.damba-ca input.damba-ca-toggle:checked::before { background: #fff; transform: translateX(16px); }
+.damba-ca input.damba-ca-toggle:focus { outline: 2px solid transparent; box-shadow: 0 0 0 1px #fff, 0 0 0 3px var(--damba-ca-focus); }
+.damba-ca input.damba-ca-toggle:disabled { cursor: default; opacity: 0.5; }
+
+/* Save results and errors. */
+.damba-ca-msg.is-ok, .damba-ca-msg.is-bad { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
+.damba-ca-msg.is-ok { color: var(--damba-ca-accent); }
+.damba-ca-msg.is-bad { color: var(--damba-ca-error); }
+.damba-ca-msg.is-ok::before, .damba-ca-msg.is-bad::before { font: normal 18px/1 dashicons; }
+.damba-ca-msg.is-ok::before { content: "\f147"; }
+.damba-ca-msg.is-bad::before { content: "\f534"; }
+.damba-ca .notice.inline { margin: 16px 0; }
+
+/* Lists. */
+.damba-ca-scroll { overflow-x: auto; margin-top: 16px; }
+.damba-ca-empty { padding: 24px 0 8px; color: var(--damba-ca-muted); }
+.damba-ca-empty p { margin: 0 0 12px; font-size: 14px; }
+.damba-ca-card { max-width: 760px; margin: 16px 0 0; padding: 12px 16px; border: 1px solid var(--damba-ca-border-soft); border-radius: 4px; }
+.damba-ca-card p { margin: 0 0 8px; }
+.damba-ca-pager { display: flex; align-items: center; gap: 8px; margin: 12px 0; }
+.damba-ca-pages { max-width: 640px; max-height: 220px; margin-bottom: 16px; padding: 8px 12px; overflow: auto; border: 1px solid var(--damba-ca-border-soft); }
 .damba-ca-page { display: block; margin-bottom: 4px; }
+
+/* Visitor conversation: visitor on the left, agent on the right. */
+.damba-ca-thread { display: flex; flex-direction: column; gap: 8px; max-width: 720px; margin-top: 24px; }
+.damba-ca-thread p { align-self: flex-start; max-width: 80%; margin: 0; padding: 8px 12px; border-radius: 10px; background: rgba(0, 0, 0, 0.05); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.damba-ca-thread p:not(.damba-ca-user) { align-self: flex-end; background: var(--damba-ca-accent-soft); }
+.damba-ca-thread small { color: var(--damba-ca-muted); }
+
+@media (max-width: 782px) {
+	.damba-ca-conn form { margin-left: 0; }
+	.damba-ca-welcome { padding: 16px; }
+	.damba-ca-panel { padding: 8px 12px 16px; }
+	.damba-ca-thread p { max-width: 92%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.damba-ca input.damba-ca-toggle, .damba-ca input.damba-ca-toggle::before { transition: none; }
+}

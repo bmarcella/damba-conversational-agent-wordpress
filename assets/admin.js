@@ -76,6 +76,46 @@
 		box.textContent = msg;
 	}
 
+	function fail( box, e ) {
+		box.textContent = '';
+		box.appendChild( h( 'div', { 'class': 'notice notice-error inline' }, [ h( 'p', { text: e.message } ) ] ) );
+	}
+
+	function loading() {
+		return h( 'p', { 'class': 'damba-ca-loading' }, [ h( 'span', { 'class': 'spinner is-active' } ), S.loading ] );
+	}
+
+	function newTab( attrs, label ) {
+		attrs.target = '_blank';
+		attrs.rel = 'noopener noreferrer';
+		return h( 'a', attrs, [ label, h( 'span', { 'class': 'screen-reader-text', text: ' ' + S.new_tab } ) ] );
+	}
+
+	/* Empty state: a sentence, and the way to Damba when the fix happens there. */
+	function empty( text, toDamba ) {
+		return h( 'div', { 'class': 'damba-ca-empty' }, [
+			h( 'p', { text: text } ),
+			toDamba ? h( 'p', {}, [ newTab( { href: C.dossierUrl, 'class': 'button' }, S.open_damba ) ] ) : null,
+		] );
+	}
+
+	/* Header pills: dossier name, published or not, link to the public page. */
+	function status() {
+		var box = document.getElementById( 'damba-ca-status' );
+		if ( ! box ) {
+			return;
+		}
+		var pub = dossier.status === 'published';
+		box.textContent = '';
+		if ( dossier.title ) {
+			box.appendChild( h( 'span', { 'class': 'damba-ca-pill', text: dossier.title } ) );
+		}
+		box.appendChild( h( 'span', { 'class': 'damba-ca-pill' + ( pub ? ' is-on' : '' ), text: pub ? S.published : S.not_published } ) );
+		if ( pub && dossier.slug ) {
+			box.appendChild( newTab( { href: C.dossierUrl + '/d/' + ( dossier.handle ? encodeURIComponent( dossier.handle ) + '/' : '' ) + encodeURIComponent( dossier.slug ) }, S.view_page ) );
+		}
+	}
+
 	function when( s ) {
 		var d = new Date( s );
 		return isNaN( d ) ? '' : d.toLocaleString();
@@ -86,6 +126,10 @@
 		var wrap = h( 'div', { 'class': 'damba-ca-form' } );
 		var getters = {};
 		spec.forEach( function ( f ) {
+			if ( f.section ) {
+				wrap.appendChild( h( 'h2', { 'class': 'damba-ca-section', text: f.section } ) );
+				return;
+			}
 			var id = 'dca-' + f.k;
 			var v = data[ f.k ];
 			var input;
@@ -104,7 +148,7 @@
 					return input.value;
 				};
 			} else if ( f.type === 'bool' ) {
-				input = h( 'input', { id: id, type: 'checkbox', disabled: ! canWrite } );
+				input = h( 'input', { id: id, type: 'checkbox', role: 'switch', 'class': 'damba-ca-toggle', disabled: ! canWrite } );
 				input.checked = !! v;
 				getters[ f.k ] = function () {
 					return input.checked;
@@ -132,7 +176,7 @@
 	}
 
 	function saveBar( onSave ) {
-		var msg = h( 'span', { 'class': 'damba-ca-msg' } );
+		var msg = h( 'span', { 'class': 'damba-ca-msg', role: 'status' } );
 		var btn = h( 'button', { type: 'button', 'class': 'button button-primary', text: S.save, disabled: ! canWrite, on: {
 			click: function () {
 				btn.disabled = true;
@@ -164,16 +208,16 @@
 		] );
 	}
 
-	function table( head, rows ) {
+	function table( head, rows, none ) {
 		if ( ! rows.length ) {
-			return h( 'p', { text: S.empty } );
+			return none || empty( S.empty );
 		}
-		return h( 'table', { 'class': 'widefat striped' }, [
+		return h( 'div', { 'class': 'damba-ca-scroll' }, [ h( 'table', { 'class': 'widefat striped' }, [
 			h( 'thead', {}, [ h( 'tr', {}, head.map( function ( t ) {
-				return h( 'th', { text: t } );
+				return h( 'th', { scope: 'col', text: t } );
 			} ) ) ] ),
 			h( 'tbody', {}, rows ),
-		] );
+		] ) ] );
 	}
 
 	function cell( c ) {
@@ -184,6 +228,7 @@
 	var tabs = {
 		dossier: function ( box ) {
 			var f = form( [
+				{ section: S.sec_page },
 				{ k: 'title', type: 'text', label: S.f_title },
 				{ k: 'slug', type: 'text', label: S.f_slug },
 				{ k: 'description', type: 'textarea', label: S.f_description },
@@ -191,8 +236,10 @@
 				{ k: 'lang', type: 'select', label: S.f_lang, options: [ [ 'fr', S.lang_fr ], [ 'en', S.lang_en ] ] },
 				{ k: 'welcomeMessage', type: 'textarea', label: S.f_welcome },
 				{ k: 'suggestedQuestions', type: 'lines', label: S.f_questions, rows: 5 },
+				{ section: S.sec_links },
 				{ k: 'privacyUrl', type: 'text', label: S.f_privacy },
 				{ k: 'returnUrl', type: 'text', label: S.f_return },
+				{ section: S.sec_agent },
 				{ k: 'recordsPolicy', type: 'select', label: S.f_records, options: [ [ 'none', S.rec_none ], [ 'aggregates', S.rec_aggregates ], [ 'read', S.rec_read ] ] },
 				{ k: 'requireOtp', type: 'bool', label: S.f_otp },
 				{ k: 'noForms', type: 'bool', label: S.f_noforms },
@@ -201,12 +248,13 @@
 				{ k: 'allowImages', type: 'bool', label: S.f_images },
 				{ k: 'allowStream', type: 'bool', label: S.f_stream },
 				{ k: 'notifyOnVisitor', type: 'bool', label: S.f_notify },
+				{ section: S.sec_limits },
 				{ k: 'dailyBudget', type: 'int', label: S.f_budget },
 				{ k: 'maxMessagesPerVisitor', type: 'int', label: S.f_maxvisitor },
 				{ k: 'maxMessagesPerDay', type: 'int', label: S.f_maxday },
 			], dossier );
 			var pub = dossier.status === 'published';
-			var pubMsg = h( 'span', { 'class': 'damba-ca-msg' } );
+			var pubMsg = h( 'span', { 'class': 'damba-ca-msg', role: 'status' } );
 			var pubBtn = h( 'button', { type: 'button', 'class': 'button', disabled: ! canWrite, text: pub ? S.unpublish : S.publish, on: { click: function () {
 				pubBtn.disabled = true;
 				api( pub ? 'unpublish' : 'publish' ).then( reload ).catch( function ( e ) {
@@ -214,7 +262,7 @@
 					pubBtn.disabled = ! canWrite;
 				} );
 			} } } );
-			box.appendChild( h( 'p', {}, [ h( 'strong', { text: S.status + ': ' } ), pub ? S.published : S.not_published, ' ', pubBtn, ' ', pubMsg ] ) );
+			box.appendChild( h( 'p', { 'class': 'damba-ca-row' }, [ h( 'strong', { text: S.status } ), h( 'span', { 'class': 'damba-ca-pill' + ( pub ? ' is-on' : '' ), text: pub ? S.published : S.not_published } ), pubBtn, pubMsg ] ) );
 			box.appendChild( f.el );
 			box.appendChild( saveBar( function () {
 				return api( 'dossier_save', { payload: f.values() } ).then( reload );
@@ -233,7 +281,7 @@
 			box.appendChild( saveBar( function () {
 				return api( 'dossier_save', { payload: f.values() } ).then( reload );
 			} ) );
-			var out = h( 'span', { 'class': 'damba-ca-msg' } );
+			var out = h( 'span', { 'class': 'damba-ca-msg', role: 'status' } );
 			box.appendChild( h( 'p', {}, [
 				h( 'button', { type: 'button', 'class': 'button', text: S.validate, disabled: ! canWrite, on: { click: function () {
 					api( 'valet_validate' ).then( function ( d ) {
@@ -251,12 +299,12 @@
 		},
 
 		documents: function ( box ) {
-			var body = h( 'div' );
+			var body = h( 'div', {}, [ loading() ] );
 			box.appendChild( body );
 			function draw( docs ) {
 				body.textContent = '';
 				body.appendChild( table( [ S.col_name, S.doc_attached, S.doc_facts, '' ], docs.map( function ( d ) {
-					var chk = h( 'input', { type: 'checkbox', disabled: ! canWrite || d.excluded } );
+					var chk = h( 'input', { type: 'checkbox', role: 'switch', 'class': 'damba-ca-toggle', 'aria-label': S.doc_attached + ': ' + d.name, disabled: ! canWrite || d.excluded } );
 					chk.checked = !! d.attached;
 					chk.addEventListener( 'change', function () {
 						api( 'docs_attach', { name: d.name, attached: chk.checked } ).then( function () {
@@ -276,30 +324,30 @@
 						} );
 					} } } );
 					return h( 'tr', {}, [ cell( d.name + ( d.excluded ? ' (' + S.doc_retired + ')' : '' ) ), cell( chk ), cell( d.facts ), cell( btn ) ] );
-				} ) ) );
+				} ), empty( S.empty_docs, true ) ) );
 			}
 			api( 'docs_list' ).then( function ( d ) {
 				draw( list( d, [ 'documents', 'rows' ] ) );
 			} ).catch( function ( e ) {
-				body.textContent = e.message;
+				fail( body, e );
 			} );
 		},
 
 		actions: function ( box ) {
-			var body = h( 'div', { text: S.loading } );
+			var body = h( 'div', {}, [ loading() ] );
 			box.appendChild( body );
 			api( 'tools_list' ).then( function ( d ) {
 				var rows = list( d, [ 'tools', 'rows' ] );
 				body.textContent = '';
 				if ( ! rows.length ) {
-					body.appendChild( h( 'p', { text: S.empty } ) );
+					body.appendChild( empty( S.empty_actions, true ) );
 				}
 				rows.forEach( function ( t ) {
-					var chk = h( 'input', { type: 'checkbox', disabled: ! canWrite } );
+					var chk = h( 'input', { type: 'checkbox', role: 'switch', 'class': 'damba-ca-toggle', disabled: ! canWrite } );
 					chk.checked = !! t.enabled;
 					var desc = h( 'input', { type: 'text', 'class': 'large-text', maxlength: 500, disabled: ! canWrite, 'aria-label': S.tool_desc } );
 					desc.value = t.description || '';
-					var msg = h( 'span', { 'class': 'damba-ca-msg' } );
+					var msg = h( 'span', { 'class': 'damba-ca-msg', role: 'status' } );
 					function save() {
 						api( 'tools_set', { flow: t.flow, enabled: chk.checked, description: desc.value, params: t.params || [] } ).then( function () {
 							notice( msg, S.saved, true );
@@ -310,13 +358,13 @@
 					chk.addEventListener( 'change', save );
 					desc.addEventListener( 'change', save );
 					body.appendChild( h( 'div', { 'class': 'damba-ca-card' }, [
-						h( 'p', {}, [ chk, ' ', h( 'strong', { text: t.name || t.flow } ), ' - ', S.tool_enabled ] ),
+						h( 'p', { 'class': 'damba-ca-check' }, [ h( 'label', {}, [ chk, h( 'strong', { text: t.name || t.flow } ), h( 'span', { 'class': 'damba-ca-meta', text: S.tool_enabled } ) ] ) ] ),
 						h( 'p', {}, [ desc ] ),
 						msg,
 					] ) );
 				} );
 			} ).catch( function ( e ) {
-				body.textContent = e.message;
+				fail( body, e );
 			} );
 		},
 
@@ -325,12 +373,12 @@
 				box.appendChild( h( 'p', { text: S.no_scope_visitors } ) );
 				return;
 			}
-			var body = h( 'div' );
+			var body = h( 'div', {}, [ loading() ] );
 			box.appendChild( body );
 			function load( offset ) {
 				api( 'visitors_list', { limit: 25, offset: offset } ).then( function ( page ) {
 					body.textContent = '';
-					var thread = h( 'div', { 'class': 'damba-ca-thread' } );
+					var thread = h( 'div', { 'class': 'damba-ca-thread', 'aria-live': 'polite' } );
 					var rows = ( page.rows || [] ).map( function ( v ) {
 						var b = h( 'button', { type: 'button', 'class': 'button button-small', text: S.open_thread, on: { click: function () {
 							api( 'visitor_thread', { id: v.id } ).then( function ( m ) {
@@ -338,24 +386,27 @@
 								list( m, [ 'messages', 'rows' ] ).forEach( function ( x ) {
 									thread.appendChild( h( 'p', { 'class': 'damba-ca-' + x.from_role }, [ h( 'strong', { text: ( x.from_role === 'user' ? ( v.name || '?' ) : 'Damba AI' ) + ' ' } ), h( 'small', { text: when( x.created_at ) } ), h( 'br' ), x.text || '' ] ) );
 								} );
+								thread.scrollIntoView( { block: 'nearest' } );
 							} ).catch( function ( e ) {
-								thread.textContent = e.message;
+								fail( thread, e );
 							} );
 						} } } );
 						return h( 'tr', {}, [ cell( v.name ), cell( v.email ), cell( v.messages ), cell( when( v.last_seen_at ) ), cell( b ) ] );
 					} );
-					body.appendChild( table( [ S.col_name, S.col_email, S.col_messages, S.col_last, '' ], rows ) );
-					body.appendChild( pager( page, load ) );
+					body.appendChild( table( [ S.col_name, S.col_email, S.col_messages, S.col_last, '' ], rows, empty( S.empty_visitors ) ) );
+					if ( rows.length || page.offset ) {
+						body.appendChild( pager( page, load ) );
+					}
 					body.appendChild( thread );
 				} ).catch( function ( e ) {
-					body.textContent = e.message;
+					fail( body, e );
 				} );
 			}
 			load( 0 );
 		},
 
 		unanswered: function ( box ) {
-			var body = h( 'div' );
+			var body = h( 'div', {}, [ loading() ] );
 			box.appendChild( body );
 			function load( offset ) {
 				api( 'unanswered_list', { limit: 25, offset: offset } ).then( function ( page ) {
@@ -401,10 +452,12 @@
 					extra.forEach( function ( e ) {
 						body.appendChild( e );
 					} );
-					body.appendChild( table( [ S.col_question, S.col_asked, S.col_last, S.col_state ], rows ) );
-					body.appendChild( pager( page, load ) );
+					body.appendChild( table( [ S.col_question, S.col_asked, S.col_last, S.col_state ], rows, empty( S.empty_unanswered ) ) );
+					if ( rows.length || page.offset ) {
+						body.appendChild( pager( page, load ) );
+					}
 				} ).catch( function ( e ) {
-					body.textContent = e.message;
+					fail( body, e );
 				} );
 			}
 			load( 0 );
@@ -454,7 +507,7 @@
 		},
 
 		usage: function ( box ) {
-			var body = h( 'div' );
+			var body = h( 'div', {}, [ loading() ] );
 			var sel = h( 'select', { 'aria-label': S.u_days }, [ 7, 30, 90, 365 ].map( function ( n ) {
 				return h( 'option', { value: n, text: String( n ) } );
 			} ) );
@@ -466,9 +519,9 @@
 					body.textContent = '';
 					body.appendChild( table( [ S.col_day, S.col_messages, S.col_tokens ], list( d, [ 'days', 'rows' ] ).map( function ( r ) {
 						return h( 'tr', {}, [ cell( r.day ), cell( r.messages ), cell( r.tokens ) ] );
-					} ) ) );
+					} ), empty( S.empty_usage ) ) );
 				} ).catch( function ( e ) {
-					body.textContent = e.message;
+					fail( body, e );
 				} );
 			}
 			sel.addEventListener( 'change', load );
@@ -485,6 +538,7 @@
 		}
 		Array.prototype.forEach.call( root.querySelectorAll( '.nav-tab' ), function ( a ) {
 			a.classList.toggle( 'nav-tab-active', a.getAttribute( 'data-tab' ) === name );
+			a.setAttribute( 'aria-current', a.getAttribute( 'data-tab' ) === name ? 'page' : 'false' );
 		} );
 		panel.textContent = '';
 		tabs[ name ]( panel );
@@ -493,12 +547,14 @@
 	function reload() {
 		return api( 'dossier_get' ).then( function ( d ) {
 			dossier = d || {};
+			status();
 			show( current );
 		} );
 	}
 
 	api( 'dossier_get' ).then( function ( d ) {
 		dossier = d || {};
+		status();
 		root.textContent = '';
 		var nav = h( 'nav', { 'class': 'nav-tab-wrapper' }, order.map( function ( name ) {
 			return h( 'a', { href: '#' + name, 'data-tab': name, 'class': 'nav-tab', text: S[ 'tab_' + name ], on: { click: function ( ev ) {
@@ -512,6 +568,6 @@
 		var want = ( location.hash || '' ).slice( 1 );
 		show( order.indexOf( want ) !== -1 ? want : 'dossier' );
 	} ).catch( function ( e ) {
-		root.textContent = e.message;
+		fail( root, e );
 	} );
 }() );

@@ -381,3 +381,51 @@ msgstr "Cette connexion n'a pas le droit de faire cette action."
 
 msgid "The list of allowed domains in Damba is full (30): this site could not be added. Remove one in Damba (Configuration, Embed)."
 msgstr "La liste des domaines autorisés dans Damba est pleine (30) : ce site n'a pas pu être ajouté. Retirez-en un dans Damba (Configuration, Intégrer)."
+
+msgid "Connect this site to Damba"
+msgstr "Connectez ce site à Damba"
+
+msgid "Sign in to Damba and choose the public dossier to use."
+msgstr "Connectez-vous à Damba et choisissez le dossier public à utiliser."
+
+msgid "Allow this site. You come back here automatically."
+msgstr "Autorisez ce site. Vous revenez ici automatiquement."
+
+msgid "Tune your agent in the tabs, then show its chat on your pages."
+msgstr "Réglez votre agent dans les onglets, puis affichez son chat sur vos pages."
+
+msgid "Public page"
+msgstr "Page publique"
+
+msgid "Links"
+msgstr "Liens"
+
+msgid "Agent behavior"
+msgstr "Comportement de l'agent"
+
+msgid "Limits"
+msgstr "Limites"
+
+msgid "View the public page"
+msgstr "Voir la page publique"
+
+msgid "Open Damba"
+msgstr "Ouvrir Damba"
+
+msgid "(opens in a new tab)"
+msgstr "(s'ouvre dans un nouvel onglet)"
+
+msgid "No document yet. Add documents to this dossier in Damba."
+msgstr "Aucun document pour l'instant. Ajoutez des documents à ce dossier dans Damba."
+
+msgid "No action yet. Create a flow in Damba to offer it here."
+msgstr "Aucune action pour l'instant. Créez un flux dans Damba pour le proposer ici."
+
+msgid "No visitor yet. Conversations appear here once the chat is on your site."
+msgstr "Aucun visiteur pour l'instant. Les conversations apparaissent ici une fois le chat affiché sur votre site."
+
+msgid "No unanswered question. Questions the agent could not answer appear here."
+msgstr "Aucune question sans réponse. Les questions auxquelles l'agent n'a pas su répondre apparaissent ici."
+
+msgid "No usage over this period."
+msgstr "Aucune utilisation sur cette période."
