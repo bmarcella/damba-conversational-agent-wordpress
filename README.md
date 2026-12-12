@@ -33,3 +33,7 @@ Pure classes only, no WordPress needed: `composer install && composer test` in t
 `languages/damba-conversational-agent-fr_FR.po` is the source; the build script compiles the `.mo` into the zip. Block editor strings fall back to English until JSON translations are generated.
 
 Out of scope: wordpress.org submission (license to decide), WooCommerce, multisite.
+
+## Tests
+
+Pure classes only: `composer install && composer test`. Manual trial in a real WordPress: see [TESTING.md](TESTING.md).
