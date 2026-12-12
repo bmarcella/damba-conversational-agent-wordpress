@@ -45,11 +45,14 @@ jobs:
       - name: Zip
         run: cd build && zip -rq "../$SLUG-${{ steps.v.outputs.version }}.zip" "$SLUG"
       - uses: actions/upload-artifact@v4
+        continue-on-error: true # the account artifact quota can be full; the release below does not depend on it
         with:
           name: ${{ env.SLUG }}-${{ steps.v.outputs.version }}
           path: ${{ env.SLUG }}-${{ steps.v.outputs.version }}.zip
-      - name: Attach to the GitHub release
-        if: github.ref_type == 'tag'
+      - name: Attach to the GitHub release (tag) or to the rolling dev-build pre-release (manual run)
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'dev-build' }}
+          prerelease: ${{ github.ref_type != 'tag' }}
+          target_commitish: ${{ github.sha }}
           files: ${{ env.SLUG }}-${{ steps.v.outputs.version }}.zip
