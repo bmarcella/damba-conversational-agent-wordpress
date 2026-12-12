@@ -1,0 +1,383 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Damba Conversational Agent 0.1.0\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Action when the agent has no answer"
+msgstr "Action quand l'agent n'a pas de réponse"
+
+msgid "Actions"
+msgstr "Actions"
+
+msgid "Address name (3 to 40 letters, digits or dashes)"
+msgstr "Nom d'adresse (3 à 40 lettres, chiffres ou tirets)"
+
+msgid "All pages"
+msgstr "Toutes les pages"
+
+msgid "All pages except those ticked below"
+msgstr "Toutes les pages sauf celles cochées ci-dessous"
+
+msgid "Allow images"
+msgstr "Autoriser les images"
+
+msgid "Allow voice messages"
+msgstr "Autoriser les messages vocaux"
+
+msgid "Answer in the visitor language"
+msgstr "Répondre dans la langue du visiteur"
+
+msgid "Ask visitors to confirm their email"
+msgstr "Demander aux visiteurs de confirmer leur courriel"
+
+msgid "Asked"
+msgstr "Posée"
+
+msgid "Available to the agent"
+msgstr "Disponible pour l'agent"
+
+msgid "Bubble color (#rrggbb, empty = default)"
+msgstr "Couleur de la bulle (#rrggbb, vide = défaut)"
+
+msgid "Bubble icon"
+msgstr "Icône de la bulle"
+
+msgid "Bubble label (empty = default)"
+msgstr "Libellé de la bulle (vide = défaut)"
+
+msgid "Bubble text color (#rrggbb, empty = default)"
+msgstr "Couleur du texte de la bulle (#rrggbb, vide = défaut)"
+
+msgid "Check finished."
+msgstr "Vérification terminée."
+
+msgid "Check the instructions"
+msgstr "Vérifier les instructions"
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "Complete missing parts of long answers"
+msgstr "Compléter les parties manquantes des longues réponses"
+
+msgid "Connect this site to your Damba account, pick a public dossier, tune your Damba AI agent here and show its chat on your site."
+msgstr "Connectez ce site à votre compte Damba, choisissez un dossier public, réglez votre agent Damba AI ici et affichez son chat sur votre site."
+
+msgid "Connect to Damba"
+msgstr "Se connecter à Damba"
+
+msgid "Connect with a token"
+msgstr "Se connecter avec un jeton"
+
+msgid "Connected"
+msgstr "Connecté"
+
+msgid "Connected to Damba."
+msgstr "Connecté à Damba."
+
+msgid "Daily budget (0 = no limit)"
+msgstr "Budget quotidien (0 = sans limite)"
+
+msgid "Damba AI"
+msgstr "Damba AI"
+
+msgid "Damba AI chat: not shown because the dossier is not published or the site is not connected."
+msgstr "Chat Damba AI : non affiché, car le dossier n'est pas publié ou le site n'est pas connecté."
+
+msgid "Damba answered with an error (%d)."
+msgstr "Damba a répondu par une erreur (%d)."
+
+msgid "Damba Conversational Agent needs PHP 7.4 or later with the sodium extension."
+msgstr "Damba Conversational Agent exige PHP 7.4 ou plus récent avec l'extension sodium."
+
+msgid "Damba could not be reached. Check your connection and try again."
+msgstr "Damba est injoignable. Vérifiez votre connexion et réessayez."
+
+msgid "Damba did not accept this token."
+msgstr "Damba n'a pas accepté ce jeton."
+
+msgid "Damba refused the connection code. Try again."
+msgstr "Damba a refusé le code de connexion. Réessayez."
+
+msgid "Damba refused this action. The connection may have been revoked or expired: reconnect from the Damba tab."
+msgstr "Damba a refusé cette action. La connexion a peut-être été révoquée ou a expiré : reconnectez-vous depuis l'onglet Damba."
+
+msgid "Damba returned an invalid code. Try again."
+msgstr "Damba a renvoyé un code invalide. Réessayez."
+
+msgid "Day"
+msgstr "Jour"
+
+msgid "Days shown"
+msgstr "Jours affichés"
+
+msgid "Description"
+msgstr "Description"
+
+msgid "Disconnect"
+msgstr "Se déconnecter"
+
+msgid "Disconnected. The token was forgotten here; revoke it in Damba (Configuration, Embed) if the site is retired."
+msgstr "Déconnecté. Le jeton est oublié ici ; révoquez-le dans Damba (Configuration, Intégrer) si le site est retiré."
+
+msgid "Display"
+msgstr "Affichage"
+
+msgid "Do not offer forms"
+msgstr "Ne pas proposer de formulaires"
+
+msgid "Documents"
+msgstr "Documents"
+
+msgid "Dossier"
+msgstr "Dossier"
+
+msgid "Email"
+msgstr "Courriel"
+
+msgid "Email me when a visitor writes"
+msgstr "M'écrire par courriel quand un visiteur écrit"
+
+msgid "English"
+msgstr "Anglais"
+
+msgid "facts"
+msgstr "faits"
+
+msgid "Floating bubble"
+msgstr "Bulle flottante"
+
+msgid "Form offered to the visitor"
+msgstr "Formulaire proposé au visiteur"
+
+msgid "French"
+msgstr "Français"
+
+msgid "Handled"
+msgstr "Traitée"
+
+msgid "Hide sources under answers"
+msgstr "Masquer les sources sous les réponses"
+
+msgid "If the button does not work (for example on a private network), create a WordPress token in Damba (Configuration, Embed) and paste it here."
+msgstr "Si le bouton ne fonctionne pas (par exemple sur un réseau privé), créez un jeton WordPress dans Damba (Configuration, Intégrer) et collez-le ici."
+
+msgid "Ignored"
+msgstr "Ignorée"
+
+msgid "Inside the page (shortcode or block only)"
+msgstr "Dans la page (shortcode ou bloc seulement)"
+
+msgid "Instructions"
+msgstr "Consignes"
+
+msgid "Instructions for your agent"
+msgstr "Consignes pour votre agent"
+
+msgid "Language"
+msgstr "Langue"
+
+msgid "Last check"
+msgstr "Dernière vérification"
+
+msgid "Last seen"
+msgstr "Vu pour la dernière fois"
+
+msgid "Loading..."
+msgstr "Chargement..."
+
+msgid "Messages"
+msgstr "Messages"
+
+msgid "Messages per day (0 = no limit)"
+msgstr "Messages par jour (0 = sans limite)"
+
+msgid "Messages per visitor (0 = no limit)"
+msgstr "Messages par visiteur (0 = sans limite)"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "New"
+msgstr "Nouvelle"
+
+msgid "Next"
+msgstr "Suivant"
+
+msgid "None"
+msgstr "Aucun"
+
+msgid "Not connected to Damba."
+msgstr "Non connecté à Damba."
+
+msgid "Not published"
+msgstr "Non publié"
+
+msgid "Nothing here yet."
+msgstr "Rien pour l'instant."
+
+msgid "Objective"
+msgstr "Objectif"
+
+msgid "Only the pages ticked below"
+msgstr "Seulement les pages cochées ci-dessous"
+
+msgid "Pages"
+msgstr "Pages"
+
+msgid "Previous"
+msgstr "Précédent"
+
+msgid "Privacy policy address (https)"
+msgstr "Adresse de la politique de confidentialité (https)"
+
+msgid "Publish"
+msgstr "Publier"
+
+msgid "Published"
+msgstr "Publié"
+
+msgid "Question"
+msgstr "Question"
+
+msgid "Read by the agent"
+msgstr "Lu par l'agent"
+
+msgid "Read records"
+msgstr "Lire les fiches"
+
+msgid "Read the conversation"
+msgstr "Lire la conversation"
+
+msgid "Records the agent may use"
+msgstr "Fiches que l'agent peut utiliser"
+
+msgid "Repair misheard words"
+msgstr "Réparer les mots mal compris"
+
+msgid "Restore"
+msgstr "Restaurer"
+
+msgid "Retire"
+msgstr "Retirer"
+
+msgid "Retired"
+msgstr "Retiré"
+
+msgid "Return address"
+msgstr "Adresse de retour"
+
+msgid "Save"
+msgstr "Enregistrer"
+
+msgid "Saved."
+msgstr "Enregistré."
+
+msgid "Show answers as they are written"
+msgstr "Afficher les réponses au fil de l'écriture"
+
+msgid "Show the chat on this site"
+msgstr "Afficher le chat sur ce site"
+
+msgid "Something went wrong. Try again."
+msgstr "Une erreur est survenue. Réessayez."
+
+msgid "State"
+msgstr "État"
+
+msgid "Status"
+msgstr "Statut"
+
+msgid "Style"
+msgstr "Style"
+
+msgid "Suggested questions (one per line, 6 at most)"
+msgstr "Questions suggérées (une par ligne, 6 au plus)"
+
+msgid "The chat is only shown once the dossier is published."
+msgstr "Le chat ne s'affiche qu'une fois le dossier publié."
+
+msgid "The connection request expired or did not match. Try again."
+msgstr "La demande de connexion a expiré ou ne correspond pas. Réessayez."
+
+msgid "The connection was declined in Damba."
+msgstr "La connexion a été refusée dans Damba."
+
+msgid "These values are not valid: %s"
+msgstr "Ces valeurs ne sont pas valides : %s"
+
+msgid "This connection can read but not change the dossier."
+msgstr "Cette connexion peut lire le dossier mais pas le modifier."
+
+msgid "This connection is not allowed to read visitors."
+msgstr "Cette connexion n'a pas le droit de lire les visiteurs."
+
+msgid "This does not look like a Damba token."
+msgstr "Ceci ne ressemble pas à un jeton Damba."
+
+msgid "This request is not valid."
+msgstr "Cette demande n'est pas valide."
+
+msgid "This site address cannot be used to connect (https is required, except on a local site)."
+msgstr "L'adresse de ce site ne peut pas servir à se connecter (https est exigé, sauf sur un site local)."
+
+msgid "Title"
+msgstr "Titre"
+
+msgid "To place the chat inside a page, use the shortcode [damba_agent] or the Damba AI chat block."
+msgstr "Pour placer le chat dans une page, utilisez le shortcode [damba_agent] ou le bloc Chat Damba AI."
+
+msgid "token valid until %s"
+msgstr "jeton valide jusqu'au %s"
+
+msgid "Totals only"
+msgstr "Totaux seulement"
+
+msgid "Unanswered"
+msgstr "Sans réponse"
+
+msgid "Unpublish"
+msgstr "Dépublier"
+
+msgid "Usage"
+msgstr "Usage"
+
+msgid "Use the connected tools"
+msgstr "Utiliser les outils connectés"
+
+msgid "Verify and connect"
+msgstr "Vérifier et connecter"
+
+msgid "Visitors"
+msgstr "Visiteurs"
+
+msgid "Volume"
+msgstr "Volume"
+
+msgid "Welcome message"
+msgstr "Message d'accueil"
+
+msgid "What this action does, in a sentence"
+msgstr "Ce que fait cette action, en une phrase"
+
+msgid "You are not allowed to do this."
+msgstr "Vous n'avez pas le droit de faire ceci."
+
+msgid "Damba AI chat"
+msgstr "Chat Damba AI"
+
+msgid "Shows the chat of your Damba dossier where the block is placed."
+msgstr "Affiche le chat de votre dossier Damba à l'endroit du bloc."
+
+msgid "The Damba AI chat appears here on the published page."
+msgstr "Le chat Damba AI apparaît ici sur la page publiée."
+
+msgid "This connection is not allowed to do this action."
+msgstr "Cette connexion n'a pas le droit de faire cette action."
+
+msgid "The list of allowed domains in Damba is full (30): this site could not be added. Remove one in Damba (Configuration, Embed)."
+msgstr "La liste des domaines autorisés dans Damba est pleine (30) : ce site n'a pas pu être ajouté. Retirez-en un dans Damba (Configuration, Intégrer)."

@@ -1,0 +1,8 @@
+{
+	"name": "neurobit/damba-conversational-agent",
+	"description": "Dev tooling only: the plugin itself has no runtime dependency.",
+	"type": "wordpress-plugin",
+	"require": { "php": ">=7.4", "ext-sodium": "*" },
+	"require-dev": { "phpunit/phpunit": "^9.6" },
+	"scripts": { "test": "phpunit" }
+}

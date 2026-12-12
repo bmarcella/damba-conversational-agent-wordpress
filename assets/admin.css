@@ -1,0 +1,16 @@
+.damba-ca-conn { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: #fff; border: 1px solid #c3c4c7; border-left: 4px solid #007a55; padding: 8px 12px; margin: 12px 0; }
+.damba-ca-conn form { margin: 0; }
+.damba-ca-panel { background: #fff; border: 1px solid #c3c4c7; border-top: 0; padding: 12px 20px 20px; }
+.damba-ca-form p { margin: 0 0 14px; }
+.damba-ca-form .damba-ca-check { margin-bottom: 8px; }
+.damba-ca-form input.regular-text, .damba-ca-form select, .damba-ca-form textarea { max-width: 640px; width: 100%; }
+.damba-ca-msg.is-ok { color: #007a55; }
+.damba-ca-msg.is-bad { color: #b32d2e; }
+.damba-ca-card { border: 1px solid #dcdcde; padding: 8px 12px; margin: 0 0 10px; max-width: 760px; }
+.damba-ca-card p { margin: 6px 0; }
+.damba-ca-pager { display: flex; align-items: center; gap: 8px; }
+.damba-ca-thread { margin-top: 16px; max-width: 720px; }
+.damba-ca-thread p { padding: 6px 10px; border-radius: 4px; background: #f6f7f7; }
+.damba-ca-damba { background: #eef7f3 !important; }
+.damba-ca-pages { max-height: 220px; overflow: auto; border: 1px solid #dcdcde; padding: 8px; max-width: 640px; margin-bottom: 12px; }
+.damba-ca-page { display: block; margin-bottom: 4px; }
