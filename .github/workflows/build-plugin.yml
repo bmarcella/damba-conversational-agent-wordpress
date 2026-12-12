@@ -44,6 +44,8 @@ jobs:
           for po in "build/$SLUG"/languages/*.po; do msgfmt -o "${po%.po}.mo" "$po"; done
       - name: Zip
         run: cd build && zip -rq "../$SLUG-${{ steps.v.outputs.version }}.zip" "$SLUG"
+      - name: Same zip under a fixed name (stable link /releases/latest/download/$SLUG.zip)
+        run: cp "$SLUG-${{ steps.v.outputs.version }}.zip" "$SLUG.zip"
       - uses: actions/upload-artifact@v4
         continue-on-error: true # the account artifact quota can be full; the release below does not depend on it
         with:
@@ -55,4 +57,6 @@ jobs:
           tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'dev-build' }}
           prerelease: ${{ github.ref_type != 'tag' }}
           target_commitish: ${{ github.sha }}
-          files: ${{ env.SLUG }}-${{ steps.v.outputs.version }}.zip
+          files: |
+            ${{ env.SLUG }}-${{ steps.v.outputs.version }}.zip
+            ${{ env.SLUG }}.zip
