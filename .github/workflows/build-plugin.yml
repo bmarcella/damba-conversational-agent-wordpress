@@ -40,7 +40,7 @@ jobs:
           mkdir -p "build/$SLUG"
           rsync -a --exclude='.git' --exclude='.github' --exclude='tests' --exclude='vendor' \
             --exclude='phpunit.xml' --exclude='composer.json' --exclude='composer.lock' \
-            --exclude='.phpunit.result.cache' --exclude='build' ./ "build/$SLUG/"
+            --exclude='.phpunit.result.cache' --exclude='TESTING.md' --exclude='build' ./ "build/$SLUG/"
           for po in "build/$SLUG"/languages/*.po; do msgfmt -o "${po%.po}.mo" "$po"; done
       - name: Zip
         run: cd build && zip -rq "../$SLUG-${{ steps.v.outputs.version }}.zip" "$SLUG"
