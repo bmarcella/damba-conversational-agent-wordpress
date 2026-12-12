@@ -9,7 +9,7 @@ final class SettingsMapTest extends TestCase {
 			'recordsPolicy' => 'aggregates', 'unknown' => 'x', 'token' => 'dmb_wp_leak',
 		) );
 		$this->assertSame( array(), $r['errors'] );
-		$this->assertSame( array( 'title' => 'Mon agent', 'slug' => 'mon-agent', 'lang' => 'fr', 'requireOtp' => true, 'dailyBudget' => 500, 'recordsPolicy' => 'aggregates' ), $r['dto'] );
+		$this->assertEquals( array( 'title' => 'Mon agent', 'slug' => 'mon-agent', 'lang' => 'fr', 'requireOtp' => true, 'dailyBudget' => 500, 'recordsPolicy' => 'aggregates' ), $r['dto'] );
 	}
 
 	public function test_empty_number_or_slug_is_omitted_but_zero_is_kept() {

@@ -96,16 +96,16 @@ class Damba_CA_Url_Tools {
 	}
 
 	public static function is_valid_code( $code ) {
-		return is_string( $code ) && 1 === preg_match( '/^[A-Za-z0-9_-]{16,200}$/', $code );
+		return is_string( $code ) && 1 === preg_match( '/^[A-Za-z0-9_-]{16,200}$/D', $code );
 	}
 
 	public static function is_valid_state( $state ) {
-		return is_string( $state ) && 1 === preg_match( '/^[A-Za-z0-9]{16,128}$/', $state );
+		return is_string( $state ) && 1 === preg_match( '/^[A-Za-z0-9]{16,128}$/D', $state );
 	}
 
 	/** Pasted token: prefix then URL-safe characters. The server stays the judge of validity. */
 	public static function is_valid_token( $token ) {
-		return is_string( $token ) && 1 === preg_match( '/^dmb_wp_[A-Za-z0-9_-]{20,120}$/', $token );
+		return is_string( $token ) && 1 === preg_match( '/^dmb_wp_[A-Za-z0-9_-]{20,120}$/D', $token );
 	}
 
 	public static function is_uuid( $v ) {
