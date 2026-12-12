@@ -3,7 +3,7 @@
  * Plugin Name:       Damba Conversational Agent
  * Plugin URI:        https://damba.io
  * Description:       Connect your site to Damba, pick a public dossier, tune your Damba AI agent from the WordPress admin and show its chat on your site.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            NeuroBit Corp
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DAMBA_CA_VERSION', '0.1.0' );
+define( 'DAMBA_CA_VERSION', '0.1.1' );
 define( 'DAMBA_CA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DAMBA_CA_URL', plugin_dir_url( __FILE__ ) );
 

@@ -13,12 +13,24 @@ class Damba_CA_Token_Store {
 	const OPTION_TOKEN = 'damba_ca_token';
 	const OPTION_CONN  = 'damba_ca_conn';
 
+	/**
+	 * Best-effort wipe of a key from memory. Without the native sodium extension WordPress falls back to
+	 * sodium_compat, which cannot wipe memory and throws: encryption itself still works, so we carry on.
+	 */
+	private static function wipe( &$secret ) {
+		try {
+			sodium_memzero( $secret );
+		} catch ( \Throwable $e ) {
+			$secret = '';
+		}
+	}
+
 	/** Pure: encrypt with a key derived from $secret. Returns base64(nonce . cipher). */
 	public static function encrypt( $plain, $secret ) {
 		$key    = sodium_crypto_generichash( (string) $secret, '', SODIUM_CRYPTO_SECRETBOX_KEYBYTES );
 		$nonce  = random_bytes( SODIUM_CRYPTO_SECRETBOX_NONCEBYTES );
 		$cipher = sodium_crypto_secretbox( (string) $plain, $nonce, $key );
-		sodium_memzero( $key );
+		self::wipe( $key );
 		return base64_encode( $nonce . $cipher );
 	}
 
@@ -34,7 +46,7 @@ class Damba_CA_Token_Store {
 			substr( $raw, 0, SODIUM_CRYPTO_SECRETBOX_NONCEBYTES ),
 			$key
 		);
-		sodium_memzero( $key );
+		self::wipe( $key );
 		return false === $plain ? null : $plain;
 	}
 
